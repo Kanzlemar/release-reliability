@@ -87,6 +87,12 @@ class Tests(unittest.TestCase):
 
     def test_php_login_regression(self):
         # Regression test for the login-page-as-200 scenario
+        result = check(self.port, "/ready", "/login", 1, 95, "products")
+        self.assertEqual(result["decision"], "block")
+        self.assertEqual(result["failures"][0]["outcome"], "invalid_json")
+
+    def test_php_login_regression(self):
+        # Regression test for the login-page-as-200 scenario
         result = check(self.port, "/health", "/login", 1, 95, "products")
         self.assertEqual(result["decision"], "block")
         self.assertEqual(result["failures"][0]["outcome"], "invalid_json")
