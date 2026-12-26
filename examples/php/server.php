@@ -1,23 +1,15 @@
 <?php
-// Minimal PHP example for the HTTP 200 login-page failure
-// Start: php -S 127.0.0.1:8080 examples/php/server.php
-
-$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-
+// Usage: php -S 127.0.0.1:8080 examples/php/server.php
+$path = $_SERVER['REQUEST_URI'];
 if ($path === '/health') {
     http_response_code(200);
-    header('Content-Type: application/json');
-    echo json_encode(['status' => 'healthy']);
+    echo 'OK';
 } elseif ($path === '/products') {
-    http_response_code(200);
     header('Content-Type: application/json');
-    echo json_encode(['products' => [['id' => 1, 'name' => 'Sample Product']]]);
+    echo json_encode(['products' => ['item1', 'item2']]);
 } elseif ($path === '/login') {
     http_response_code(200);
-    header('Content-Type: text/html');
-    echo '<!DOCTYPE html><html><head><title>Sign In</title></head><body><h1>Please Sign In</h1></body></html>';
+    echo '<html><body><h1>Sign In</h1></body></html>';
 } else {
     http_response_code(404);
-    header('Content-Type: application/json');
-    echo json_encode(['error' => 'Not Found']);
 }

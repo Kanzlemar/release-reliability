@@ -22,8 +22,6 @@ class Handler(BaseHTTPRequestHandler):
             code = 503
         elif self.path == "/login":
             body = b"<html>Log in</html>"
-        elif self.path == "/health":
-            body = b'{"status":"ok"}'
         elif self.path == "/error":
             body = b'{"error":"login required"}'
         elif self.path == "/redirect":
@@ -81,10 +79,11 @@ class Tests(unittest.TestCase):
     def test_html(self):
         self.assertEqual(probe(self.port, "/login", "products"), "invalid_json")
 
-    def test_regression_html_200(self):
-        # Regression test: HTML login page with 200 status should fail key validation
-        result = check(self.port, "/health", "/login", 1, 0, "products")
+    def test_php_login_regression(self):
+        # Regression test for the login-page-as-200 scenario
+        result = check(self.port, "/health", "/login", 1, 95, "products")
         self.assertEqual(result["decision"], "block")
+        self.assertEqual(result["failures"][0]["outcome"], "invalid_json")
 
     def test_wrong_json(self):
         self.assertEqual(probe(self.port, "/error", "products"), "missing_key")
