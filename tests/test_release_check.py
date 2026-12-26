@@ -79,6 +79,11 @@ class Tests(unittest.TestCase):
     def test_html(self):
         self.assertEqual(probe(self.port, "/login", "products"), "invalid_json")
 
+    def test_regression_html_200(self):
+        # Regression test: HTML login page with 200 status should fail key validation
+        result = check(self.port, "/health", "/login", 1, 0, "products")
+        self.assertEqual(result["decision"], "block")
+
     def test_wrong_json(self):
         self.assertEqual(probe(self.port, "/error", "products"), "missing_key")
 
