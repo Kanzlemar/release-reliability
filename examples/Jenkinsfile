@@ -1,0 +1,12 @@
+pipeline {
+    agent any
+    options { timeout(time: 3, unit: 'MINUTES') }
+    stages {
+        stage('Check release') {
+            steps {
+                sh 'python3 -m unittest discover -s tests -v'
+                sh 'python3 release_check.py --demo healthy --format json'
+            }
+        }
+    }
+}
