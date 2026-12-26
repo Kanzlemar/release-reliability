@@ -22,6 +22,8 @@ class Handler(BaseHTTPRequestHandler):
             code = 503
         elif self.path == "/login":
             body = b"<html>Log in</html>"
+        elif self.path == "/health":
+            body = b'{"status":"ok"}'
         elif self.path == "/error":
             body = b'{"error":"login required"}'
         elif self.path == "/redirect":
